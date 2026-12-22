@@ -1,0 +1,22 @@
+<form class="d-flex flex-column" [formGroup]="formulario" (ngSubmit)="submit()">
+    <label for="nombre">Nombre: </label>
+    <input type="text" id="nombre" formControlName="first_name">
+
+    <label for="apellido">Apellido: </label>
+    <input type="text" id="apellido" formControlName="last_name">
+
+    <label for="user">Nombre de usuario: </label>
+    <input type="text" id="user" formControlName="username">
+
+    <label for="correo">Correo electronico: </label>
+    <input type="email" id="correo" formControlName="email">
+
+    <label for="imagen">URL de imagen: </label>
+    <input type="text" id="imagen" formControlName="image">
+
+    <label for="contrasena">Contraseña: </label>
+    <input type="text" id="contrasena" formControlName="password">
+
+    <input class="btn btn-primary" type="submit" [disabled]="!formulario.valid">
+
+</form>

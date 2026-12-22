@@ -1,0 +1,32 @@
+<main>
+    <section id="usuarios">
+        @if (this.usuariosPage.isLoading()) {
+            <p>Cargando</p>
+        } @else {
+            @for (u of this.usuariosPage.value()?.results; track $index) {
+                <app-user-card (borrarEmit)="borrarUsuario($event)" [usuario]="u"></app-user-card>
+            } @empty {
+                <p id="noUsuarios">No hay ningun usuario</p>
+            }
+        }
+    </section>
+    
+    @if (!this.usuariosPage.isLoading()) {
+        <!-- No funciona. Version como seve en el documento -->
+        <!--
+        <div class="d-flex justify-content-center">
+            @for (i of listarPaginas(); track $index) {
+                <button (click)="irPagina(i)" class="btn btn-primary mx-1">i</button>
+            }
+        </div> -->
+
+        <!-- Version con flechas -->
+        <div class="d-flex justify-content-center">
+            <button class="btn btn-primary mx-1" (click)="paginaAnetrior()" [disabled]="pagina <= 1"> <i class="bi bi-arrow-left"></i> </button>
+
+            <p class="mx-1">{{pagina}}</p>
+
+            <button class="btn btn-primary mx-1" (click)="paginaSiguiente()" [disabled]="(pagina < maxPaginas)"> <i class="bi bi-arrow-right"></i> </button>
+        </div>
+    }
+</main>

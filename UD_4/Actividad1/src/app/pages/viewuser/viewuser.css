@@ -1,0 +1,21 @@
+div.info {
+    display: grid;
+    grid-template: 
+    "i ." 
+    "i ." 
+    "i ." 
+    "i ." 
+    "i .";
+    margin-inline: 5%;
+}
+
+img {
+    grid-area: i;
+    width: 60%;
+    justify-self: center;
+}
+
+.btn-group {
+    display: inline-flex;
+    flex-wrap: nowrap;
+}

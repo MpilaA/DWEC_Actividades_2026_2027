@@ -1,0 +1,26 @@
+@if (cargando()) {
+    <p>Cargando...</p>
+} @else {
+    <div class="info">
+        <img [src]="usuario().image" [alt]="usuario().username" alt="">
+        <h1>{{usuario().first_name}}</h1><h1>{{usuario().last_name}}</h1>
+        <p>Nombre de usuario: {{usuario().username}}</p>
+        <p>Email: {{usuario().email}}</p>
+
+        <div class="btn-group" role="group" aria-label="Basic example">
+            
+            <button role="button" class="btn btn-outline-dark" (click)="borrar()">
+                Eliminar
+            </button>
+
+            <a role="button" class="btn btn-outline-dark" [routerLink]="['/updateuser', usuario()._id]">
+                Actualizar
+            </a>
+
+            <a role="button" class="btn btn-outline-dark" [routerLink]="['/home']">
+                Volver a listado
+            </a>
+
+        </div>
+    </div>
+}

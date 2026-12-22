@@ -1,0 +1,17 @@
+#usuarios {
+    display: grid;
+    grid-template-areas: ". . . ." ". . . .";
+    align-items: center;
+    justify-items: center;
+}
+app-user-card {
+    width: 80%;
+}
+
+#noUsuarios {
+    grid-column: 4;
+    grid-row: 4;
+}
+div button {
+    height: 10%;
+}
